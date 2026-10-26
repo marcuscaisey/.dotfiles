@@ -60,6 +60,30 @@ local function yank(s)
     vim.fn.setreg('*', s)
     print(string.format('Yanked %s', s))
 end
+---@param base string
+---@param target string
+---@return string
+local function relative_path(base, target)
+    -- We can't just use vim.fs.relpath(base, target) because it returns nil if base is not a parent
+    -- of target
+    local path_to_base = ''
+    while base do
+        local path_relative_to_base = vim.fs.relpath(base, target)
+        if path_relative_to_base then
+            return vim.fs.joinpath(path_to_base, path_relative_to_base)
+        end
+        base = vim.fs.dirname(base)
+        path_to_base = vim.fs.joinpath(path_to_base, '..')
+    end
+    return ''
+end
+vim.keymap.set('n', '<Leader>yy', function()
+    local path = vim.api.nvim_buf_get_name(0)
+    local cwd = vim.fn.getcwd()
+    local rel_path = relative_path(cwd, path)
+    ---@cast rel_path -nil
+    yank(rel_path)
+end, { desc = 'Yank the path of the current buffer relative to the current directory' })
 ---@param path string
 ---@return string?
 ---@return string? errmsg
@@ -70,14 +94,14 @@ local function git_root(path)
     end
     return root
 end
-vim.keymap.set('n', '<Leader>yy', function()
+vim.keymap.set('n', '<Leader>yr', function()
     local path = vim.api.nvim_buf_get_name(0)
     local git_root, errmsg = git_root(vim.api.nvim_buf_get_name(0))
     if not git_root then
         vim.notify(string.format('Yanking path: %s', errmsg), vim.log.levels.ERROR)
         return
     end
-    local rel_path = vim.fs.relpath(git_root, path)
+    local rel_path = relative_path(git_root, path)
     ---@cast rel_path -nil
     yank(rel_path)
 end, { desc = 'Yank the path of the current buffer relative to the git root' })
