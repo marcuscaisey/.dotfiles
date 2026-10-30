@@ -1,5 +1,4 @@
 Completion:
   ArgumentLists: None
 Diagnostics:
-  Includes:
-    MissingIncludes: Strict
+  MissingIncludes: Strict
