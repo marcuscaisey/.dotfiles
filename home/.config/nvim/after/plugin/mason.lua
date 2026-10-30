@@ -9,7 +9,6 @@ mason.setup()
 local tools = {
     'basedpyright',
     'bash-language-server',
-    'clangd',
     'eslint-lsp',
     'fish-lsp',
     'golangci-lint-langserver',
