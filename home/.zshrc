@@ -258,7 +258,7 @@ fi
 ################################################################################
 #                                      Go                                      #
 ################################################################################
-export PATH="$HOME/go/bin:$PATH"
+path=(~/go/bin $path)
 
 
 ################################################################################
@@ -269,7 +269,7 @@ if [[ -d $NVM_DIR ]]; then
     source $NVM_DIR/bash_completion
     default_version_path=$NVM_DIR/alias/default
     if [[ -f $default_version_path ]]; then
-        export PATH="$NVM_DIR/versions/node/$(<$default_version_path)/bin:$PATH"
+        path=("$NVM_DIR/versions/node/$(<$default_version_path)/bin" $path)
     fi
     function nvm() {
         unfunction nvm
@@ -288,7 +288,7 @@ export LS_COLORS='no=00:rs=0:fi=00:di=01;34:ln=36:mh=04;36:pi=04;01;36:so=04;33:
 ################################################################################
 #                                     pipx                                     #
 ################################################################################
-export PATH=$PATH:~/.local/bin
+path+=(~/.local/bin)
 
 
 ################################################################################
@@ -305,7 +305,7 @@ fi
 ################################################################################
 #                                    Please                                    #
 ################################################################################
-export PATH="$HOME/.please/bin:$PATH"
+path=(~/.please/bin $path)
 plz_zsh=~/.cache/plz.zsh
 if plz=$(whence plz 2>/dev/null); then
     if [[ ! -f $plz_zsh || $plz -nt $plz_zsh ]]; then
@@ -322,7 +322,7 @@ fi
 PYENV_ROOT=~/.pyenv
 if [[ -d $PYENV_ROOT ]]; then
     export PYENV_ROOT
-    export PATH=$PYENV_ROOT/shims:$PYENV_ROOT/bin:$PATH
+    path=($PYENV_ROOT/shims $PYENV_ROOT/bin $path)
     source $PYENV_ROOT/completions/pyenv.zsh
     # Lazy load to avoid slowing down shell startup.
     function pyenv() {
