@@ -1,3 +1,5 @@
+CompileFlags:
+  BuiltinHeaders: QueryDriver
 Completion:
   ArgumentLists: None
 Diagnostics:
