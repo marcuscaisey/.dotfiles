@@ -129,3 +129,10 @@ vim.keymap.set('ca', 'help', [[getcmdtype() == ":" && getcmdline() == "help" ? "
 
 vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 vim.keymap.set('n', 'g-', '<Cmd>execute "edit " . v:lua.vim.fs.root(0, ".git")<CR>')
+
+-- Use Emacs key bindings in command line mode
+vim.keymap.set('c', '<C-A>', '<Home>')
+vim.keymap.set('c', '<C-B>', '<Left>')
+vim.keymap.set('c', '<C-F>', '<Right>')
+vim.keymap.set('c', '<M-b>', '<S-Left>')
+vim.keymap.set('c', '<M-f>', '<S-Right>')
