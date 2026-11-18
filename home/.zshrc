@@ -107,6 +107,10 @@ alias yank="perl -pe 'chomp if eof' | tmux load-buffer -w -"
 alias d='cd ~/.dotfiles'
 alias s='cd ~/scratch'
 alias g='cd $(git rev-parse --show-toplevel)'
+alias build-nvim='sudo cmake --build build/ --target uninstall \
+    && sudo make distclean \
+    && make CMAKE_BUILD_TYPE=RelWithDebInfo \
+    && sudo make install'
 
 
 ################################################################################
