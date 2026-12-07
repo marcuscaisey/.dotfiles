@@ -24,6 +24,10 @@
       "rev": "ace27587795b84ae6a83b9bc7ff63aec0eebc252",
       "src": "https://github.com/nvim-mini/mini.completion"
     },
+    "mini.files": {
+      "rev": "52b6a0ff498edd0755c71c3476b30ba07798989a",
+      "src": "https://github.com/nvim-mini/mini.files"
+    },
     "mini.splitjoin": {
       "rev": "be4536a1b8608a482dfac7aec5ce91b1c2f9bdab",
       "src": "https://github.com/nvim-mini/mini.splitjoin"
